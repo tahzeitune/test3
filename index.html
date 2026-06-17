@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USD / ILS - Last 60 Days</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#cbd5e1;
+}
+
+canvas{
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>USD / ILS Exchange Rate</h1>
+    <p>Approximate trend over the last 60 days</p>
+    <canvas id="usdIlsChart"></canvas>
+</div>
+
+<script>
+const labels = [
+'Apr 18','Apr 23','Apr 28',
+'May 03','May 08','May 13','May 18',
+'May 23','May 28','Jun 01',
+'Jun 04','Jun 08','Jun 12','Jun 16'
+];
+
+const data = [
+3.14,
+3.11,
+3.08,
+3.04,
+2.99,
+2.95,
+2.90,
+2.89,
+2.82,
+2.81,
+2.90,
+2.95,
+2.91,
+2.94
+];
+
+new Chart(document.getElementById('usdIlsChart'), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: '1 USD = ILS',
+            data: data,
+            borderColor: '#22c55e',
+            backgroundColor: 'rgba(34,197,94,0.2)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5,
+            pointBackgroundColor: '#4ade80'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: 'white' },
+                grid: { color: 'rgba(255,255,255,0.1)' }
+            },
+            y: {
+                ticks: { color: 'white' },
+                grid: { color: 'rgba(255,255,255,0.1)' },
+                title: {
+                    display: true,
+                    text: 'ILS per USD',
+                    color: 'white'
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
